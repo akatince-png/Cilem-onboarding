@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import ServiceList from '../components/ServiceList.astro';
 import ContactForm from '../components/ContactForm.astro';
 import LegalDetails from '../components/LegalDetails.astro';
+import HomePage from '../components/home/HomePage.astro';
 import { t } from '../i18n/ui';
 import { getPublishedPages, paramOf, pathOf, localeOf, alternatesFor, findByKey, type PageEntry } from '../lib/routing';
 
@@ -24,22 +25,15 @@ const d = entry.data;
 const contact = findByKey(all, locale, 'contact');
 const privacy = findByKey(all, locale, 'privacy');
 const privacyHref = privacy ? pathOf(privacy) : undefined;
+const services = findByKey(all, locale, 'services');
 ---
 <Base title={d.title} description={d.description} locale={locale} path={pathOf(entry)}
       alternates={alternatesFor(all, entry)} isHome={d.layout === 'home'}>
   {d.layout === 'home' && d.hero ? (
-    <>
-      <section class="py-16 sm:py-24">
-        {d.hero.eyebrow && <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent">{d.hero.eyebrow}</p>}
-        <h1 class="max-w-4xl text-4xl sm:text-6xl">{d.hero.headline}</h1>
-        <p class="mt-6 max-w-2xl text-lg text-ink-muted sm:text-xl">{d.hero.subline}</p>
-        {contact && <p class="mt-10"><a class="btn" href={pathOf(contact)}>{t(locale, 'cta.contact')}</a></p>}
-      </section>
-      <ServiceList locale={locale} />
-      <section class="prose py-12"><Content /></section>
-    </>
+    <HomePage entry={entry} locale={locale} contactHref={contact ? pathOf(contact) : undefined}
+              servicesHref={services ? pathOf(services) : undefined}><Content /></HomePage>
   ) : (
-    <article class="py-12 sm:py-16">
+    <article class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <h1 class="mb-8 text-4xl sm:text-5xl">{d.title}</h1>
       {d.layout === 'legal' && d.translationKey === 'legal' && <div class="mb-10"><LegalDetails /></div>}
       <div class="prose"><Content /></div>

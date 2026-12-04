@@ -1,0 +1,120 @@
+---
+/**
+ * Startseite. Alle Texte kommen aus src/content/pages/<sprache>/home.md,
+ * Sprachen/Fachgebiete aus src/config/site.ts.
+ */
+import type { PageEntry } from '../../lib/routing';
+import { site } from '../../config/site';
+import { t } from '../../i18n/ui';
+import ServiceList from '../ServiceList.astro';
+import AudienceIcon from './AudienceIcon.astro';
+
+interface Props { entry: PageEntry; locale: string; contactHref?: string; servicesHref?: string }
+const { entry, locale, contactHref, servicesHref } = Astro.props;
+const d = entry.data;
+const hero = d.hero!;
+const pairs = site.languagePairs;
+---
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      {hero.eyebrow && <p class="hero-eyebrow">{hero.eyebrow}</p>}
+      <h1 id="hero-h">{hero.headline}</h1>
+      <p class="hero-sub">{hero.subline}</p>
+      <div class="hero-cta">
+        {contactHref && <a class="btn btn-light" href={contactHref}>{t(locale, 'cta.contact')}</a>}
+        {servicesHref && <a class="btn btn-outline-light" href={servicesHref}>{t(locale, 'cta.services')}</a>}
+      </div>
+    </div>
+    {hero.sample && (
+      <figure class="exchange" aria-label={t(locale, 'hero.sample.label')}>
+        <div class="bubble bubble-from" lang={hero.sample.fromCode}>
+          <span class="bubble-lang">{hero.sample.fromLang}</span>
+          <p>{hero.sample.from}</p>
+        </div>
+        <div class="relay" aria-hidden="true">
+          <svg viewBox="0 0 120 56" preserveAspectRatio="none"><path d="M10 4 C 10 30, 110 26, 110 52" /></svg>
+        </div>
+        <div class="bubble bubble-to" lang={hero.sample.toCode}>
+          <span class="bubble-lang">{hero.sample.toLang}</span>
+          <p>{hero.sample.to}</p>
+        </div>
+        <figcaption>
+          <ul class="facts">
+            {site.interpretingModes.map((m) => <li>{m.replace(/ interpreting.*$/i, '')}</li>)}
+          </ul>
+          <span class="where">{site.areaServed.join(' · ')}</span>
+        </figcaption>
+      </figure>
+    )}
+  </div>
+</section>
+
+{pairs.length > 0 && (
+  <section class="band band-tint" aria-labelledby="lang-h">
+    <div class="wrap facts-grid">
+      <div>
+        <h2 id="lang-h" class="h-small">{t(locale, 'languages.heading')}</h2>
+        <ul class="pairs">
+          {pairs.map((p) => (
+            <li><span>{p.from}</span><span class="arrow" aria-label={p.mode === 'both' ? 'and' : 'into'}>{p.mode === 'both' ? '⇄' : '→'}</span><span>{p.to}</span></li>
+          ))}
+        </ul>
+      </div>
+      {site.specialisms.length > 0 && (
+        <div>
+          <h2 class="h-small">{t(locale, 'specialisms.heading')}</h2>
+          <ul class="tags">{site.specialisms.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{d.audiences && (
+  <section class="band" aria-labelledby="aud-h">
+    <div class="wrap">
+      <h2 id="aud-h" class="h-section">{d.audiences.heading}</h2>
+      <ul class="audiences">
+        {d.audiences.items.map((a) => (
+          <li>
+            <AudienceIcon name={a.icon} />
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<div class="band-tint py-6 sm:py-10"><div class="wrap"><ServiceList locale={locale} hidePairs /></div></div>
+
+{d.process && (
+  <section class="band" aria-labelledby="proc-h">
+    <div class="wrap">
+      <h2 id="proc-h" class="h-section">{d.process.heading}</h2>
+      <ol class="steps">
+        {d.process.steps.map((s) => (
+          <li><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<section class="band band-quiet">
+  <div class="wrap confidential"><div class="prose"><slot /></div></div>
+</section>
+
+{d.closing && (
+  <section class="closing" aria-labelledby="close-h">
+    <div class="wrap closing-inner">
+      <div>
+        <h2 id="close-h">{d.closing.heading}</h2>
+        <p>{d.closing.text}</p>
+      </div>
+      {contactHref && <a class="btn btn-light" href={contactHref}>{t(locale, 'cta.contact')}</a>}
+    </div>
+  </section>
+)}
