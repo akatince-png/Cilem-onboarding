@@ -31,8 +31,16 @@ const pages = defineCollection({
         eyebrow: z.string().optional(),
         headline: z.string(),
         subline: z.string(),
+        /** Beispielsatz für die Hero-Grafik: derselbe Satz in zwei Sprachen */
+        sample: z.object({ fromLang: z.string(), fromCode: z.string().optional(), from: z.string(), toLang: z.string(), toCode: z.string().optional(), to: z.string() }).optional(),
       })
       .optional(),
+    /** Nur Startseite: Zielgruppen ("Who I work with") */
+    audiences: z.object({ heading: z.string(), items: z.array(z.object({ icon: z.enum(['legal', 'business', 'public', 'conference']), title: z.string(), text: z.string() })) }).optional(),
+    /** Nur Startseite: Ablauf eines Auftrags */
+    process: z.object({ heading: z.string(), steps: z.array(z.object({ title: z.string(), text: z.string() })) }).optional(),
+    /** Nur Startseite: Abschluss-Aufruf */
+    closing: z.object({ heading: z.string(), text: z.string() }).optional(),
   }),
 });
 

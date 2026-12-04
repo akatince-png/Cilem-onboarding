@@ -1,4 +1,4 @@
-// Launch-Schutz: listet offene "TODO"-Platzhalter in Projektdaten und Inhalten.
+// Launch-Schutz: listet offene "TODO"-Platzhalter und "VORLÄUFIG"-Annahmen in Projektdaten und Inhalten.
 // - `npm run todos`  → nur auflisten
 // - im Build: wenn launch.ready = true und noch TODOs existieren → Build bricht ab.
 import { readFile, readdir } from 'node:fs/promises';
@@ -23,7 +23,7 @@ for (const f of files) {
   lines.forEach((line, i) => {
     // Kommentarzeilen, die das TODO-System nur erklären, ignorieren
     if (/^\s*(\*|\/\/|\/\*)/.test(line)) return;
-    if (/TODO/.test(line)) hits.push(`${relative(root, join(root, f))}:${i + 1}  ${line.trim().slice(0, 110)}`);
+    if (/TODO|VORLÄUFIG/.test(line)) hits.push(`${relative(root, join(root, f))}:${i + 1}  ${line.trim().slice(0, 110)}`);
   });
 }
 

@@ -12,6 +12,8 @@
  * - Nur geschäftliche Kontaktdaten eintragen (keine private Adresse/Handynummer).
  *   Siehe docs/reputation-und-kanaltrennung.md.
  * - Leere Strings ('') bedeuten "bewusst nicht veröffentlichen" und werden ausgeblendet.
+ * - Zeilen mit dem Kommentar "// VORLÄUFIG" enthalten Annahmen für die Beispielseite
+ *   (noch nicht von der Kundin bestätigt). Sie zählen wie TODOs und blockieren den Launch.
  */
 
 export const site = {
@@ -30,7 +32,7 @@ export const site = {
   },
 
   /** Name, wie er öffentlich erscheinen soll (Marke / Wortmarke). */
-  brandName: 'TODO: Öffentlicher Markenname (z. B. Vorname Nachname – Interpreter)',
+  brandName: 'Cilem · Interpreting', // VORLÄUFIG: Markenname mit Kundin abstimmen
 
   person: {
     /** Vollständiger Name, wie er bei Google & LinkedIn konsistent verwendet wird. */
@@ -43,10 +45,14 @@ export const site = {
   },
 
   /** Sprachkombinationen der Dolmetscherin, z. B. { from: 'Turkish', to: 'English', mode: 'both' } */
-  languagePairs: [] as Array<{ from: string; to: string; mode: 'both' | 'into' }>,
+  languagePairs: [
+    { from: 'Turkish', to: 'English', mode: 'both' }, // VORLÄUFIG: Annahme, Sprachkombination bestätigen
+  ] as Array<{ from: string; to: string; mode: 'both' | 'into' }>,
 
   /** Fachgebiete (für Inhalte, Keywords & Schema.org knowsAbout). */
-  specialisms: [] as string[],
+  specialisms: [
+    'Legal & court', 'Immigration & asylum', 'Business & finance', 'Medical', 'Public sector', 'Conferences', // VORLÄUFIG: Annahme
+  ] as string[],
 
   /** Dolmetscharten, die angeboten werden. Unzutreffende entfernen. */
   interpretingModes: [
@@ -57,7 +63,7 @@ export const site = {
 
   contact: {
     /** Geschäftliche E-Mail auf eigener Domain (z. B. hello@domain.co.uk). */
-    email: 'TODO: geschäftliche E-Mail-Adresse',
+    email: 'hello@translateforyou.co.uk', // VORLÄUFIG: Beispieladresse, existiert noch nicht
     /** Geschäftliche Telefonnummer im internationalen Format, '' = nicht veröffentlichen. */
     phone: '',
   },
@@ -97,10 +103,10 @@ export const site = {
   },
 
   /** Inhaber:in der Rechte an Website, Texten und Bildern (Übergabe-Prinzip). */
-  copyrightHolder: 'TODO: Vollständiger Name der Kundin',
+  copyrightHolder: 'Cilem', // VORLÄUFIG: vollständiger Name fehlt
 
   seo: {
-    defaultTitleSuffix: 'TODO: Kurzer Marken-Suffix für Seitentitel',
+    defaultTitleSuffix: 'Cilem · Interpreting', // VORLÄUFIG
     /** Standard-Vorschaubild (1200×630) unter website/public/, z. B. '/og-default.jpg'. '' = keins. */
     defaultOgImage: '',
   },
