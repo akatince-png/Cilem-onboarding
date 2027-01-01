@@ -8,6 +8,6 @@
     "video": "bash scripts/process-video.sh"
   },
   "dependencies": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   }
 }
